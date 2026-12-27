@@ -1,0 +1,1360 @@
+/* Philosophy, About Me Tarot fan & modal, Skills, Playground, Installation, Radial 3D Gallery, Contact, Footer & Project Modal */
+/* ==========================================
+   PHILOSOPHY STATEMENT SECTION
+   ========================================== */
+.philosophy-section {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: visible;
+}
+
+.philosophy-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 8vw;
+    text-align: center;
+    overflow: visible;
+}
+
+.philosophy-line {
+    font-size: clamp(1.5rem, 4vw, 4.5rem);
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    padding: 0.35rem 1rem;
+    opacity: 0;
+    transform: translateX(-30px) scaleY(1.2);
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+}
+
+.philosophy-subtitle {
+    font-size: clamp(0.65rem, 1.2vw, 0.9rem);
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1;
+    opacity: 0;
+    transform: translateX(-30px) scaleY(1.2);
+}
+
+.philosophy-line .underline {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    text-decoration-thickness: 1px;
+}
+
+.philosophy-line .hotspot {
+    cursor: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 100;
+}
+
+/* ==========================================
+   ABOUT SECTION - CARD FAN
+   ========================================== */
+.about-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 0;
+    background: #020101;
+    overflow: hidden;
+}
+
+/* 窄屏 / 常规比例：按高度等比缩放并居中 */
+.about-stage {
+    position: relative;
+    width: min(100%, calc(100vh * 1.6));
+    width: min(100%, calc(100svh * 1.6));
+    aspect-ratio: 1440 / 900;
+    margin: 0 auto;
+    background: #020101;
+    overflow: hidden;
+    container-type: inline-size;
+    flex: 0 0 auto;
+}
+
+/* 背景纹样 */
+.about-stage-art {
+    position: absolute;
+    left: 54.375cqw;
+    top: -4.306cqw;
+    width: 57.153cqw;
+    height: 66.806cqw;
+    opacity: 0.15;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* 标题 / 说明 / 单击提示 */
+.about-stage-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* 宽屏时将同一张矢量图层分区裁切，分别贴到左右边缘 */
+.about-overlay-layer {
+    display: none;
+}
+
+
+.about-cards {
+    position: absolute;
+    inset: 0;
+}
+
+/* 单张卡牌：位置与倾斜来自设计稿坐标 */
+.about-card {
+    position: absolute;
+    width: 22.222cqw;
+    height: 29.167cqw;
+    transform-origin: 0 0;
+    perspective: 120cqw;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-card--1 {
+    left: 7.639cqw;
+    top: 24.832cqw;
+    transform: rotate(-2.96deg);
+    z-index: 5;
+}
+
+.about-card--2 {
+    left: 24.562cqw;
+    top: 22.431cqw;
+    transform: rotate(3.37deg);
+    z-index: 4;
+}
+
+.about-card--3 {
+    left: 38.403cqw;
+    top: 24.898cqw;
+    transform: rotate(-2.96deg);
+    z-index: 3;
+}
+
+.about-card--4 {
+    left: 55.661cqw;
+    top: 22.292cqw;
+    transform: rotate(4.03deg);
+    z-index: 2;
+}
+
+.about-card--5 {
+    left: 69.722cqw;
+    top: 23.840cqw;
+    transform: rotate(-0.77deg);
+    z-index: 1;
+}
+
+/* 翻牌容器 */
+.about-card-inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.25, 1);
+    will-change: transform;
+}
+
+.about-card.is-flipped .about-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* 翻开的卡牌浮到最上层 */
+.about-card.is-flipped {
+    z-index: 20;
+}
+
+/* 翻面后悬停：平滑置顶（对齐 Demo_v7 手感：扶正 + 上浮 + 微放大） */
+.about-card.is-flipped:hover {
+    z-index: 30;
+    transform: rotate(0deg) translateY(-1.042cqw) scale(1.02);
+}
+
+.about-card.is-flipped:hover .about-face {
+    box-shadow: 0 2.083cqw 4.167cqw rgba(0, 0, 0, 0.6);
+}
+
+/* 正反两面 */
+.about-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 1.042cqw;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 1.2cqw 2.6cqw rgba(0, 0, 0, 0.45);
+    transition: box-shadow 0.4s ease;
+}
+
+.about-face--detail {
+    transform: rotateY(180deg);
+}
+
+.about-face-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.about-card:hover .about-face {
+    box-shadow: 0 1.8cqw 3.4cqw rgba(0, 0, 0, 0.6);
+}
+
+.about-card:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.6);
+    outline-offset: 4px;
+}
+
+/* 宽屏（比 16:10 更宽）：铺满整屏，高度按视口，卡牌横向展开 */
+@media (min-aspect-ratio: 8/5) {
+    .about-section {
+        align-items: flex-start;
+    }
+
+    .about-stage {
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        aspect-ratio: auto;
+        margin: 0;
+    }
+
+    .about-stage-overlay--full {
+        display: none;
+    }
+
+    .about-overlay-layer {
+        display: block;
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: auto;
+        z-index: 10;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .about-overlay-layer--left {
+        left: 0;
+        clip-path: inset(0 45% 60% 0);
+    }
+
+    .about-overlay-layer--right {
+        right: 0;
+        clip-path: inset(0 0 60% 68%);
+    }
+
+    .about-overlay-layer--hint {
+        left: 50%;
+        transform: translateX(-50%);
+        clip-path: inset(93% 38% 0 38%);
+    }
+
+    /* 背景纹样铺到右侧边缘 */
+    .about-stage-art {
+        left: auto;
+        right: -8%;
+        top: -4%;
+        width: auto;
+        height: 108%;
+    }
+
+    /* 卡牌按视口高度定尺寸，整体收拢并水平居中 */
+    .about-card {
+        width: 35.556vh;
+        height: 46.667vh;
+        perspective: 190vh;
+    }
+
+    .about-card--1 { left: calc(50% - 67.444vh); top: 39.731%; }
+    .about-card--2 { left: calc(50% - 40.371vh); top: 35.890%; }
+    .about-card--3 { left: calc(50% - 18.222vh); top: 39.837%; }
+    .about-card--4 { left: calc(50% + 9.391vh); top: 35.667%; }
+    .about-card--5 { left: calc(50% + 31.889vh); top: 38.144%; }
+
+    .about-card.is-flipped:hover {
+        transform: rotate(0deg) translateY(-1.667vh) scale(1.02);
+    }
+
+    .about-face {
+        border-radius: 1.667vh;
+        box-shadow: 0 1.92vh 4.16vh rgba(0, 0, 0, 0.45);
+    }
+
+    .about-card:hover .about-face {
+        box-shadow: 0 2.88vh 5.44vh rgba(0, 0, 0, 0.6);
+    }
+
+    .about-card.is-flipped:hover .about-face {
+        box-shadow: 0 3.33vh 6.67vh rgba(0, 0, 0, 0.6);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-card-inner {
+        transition: none;
+    }
+}
+
+/* ==========================================
+   ABOUT ME - DETAIL MODAL
+   ========================================== */
+.about-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.about-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s ease;
+}
+
+.about-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* 与 About 舞台同一套等比缩放规则 */
+.about-modal-stage {
+    position: relative;
+    width: min(100%, calc(100vh * 1.6));
+    width: min(100%, calc(100svh * 1.6));
+    aspect-ratio: 1440 / 900;
+    container-type: inline-size;
+}
+
+/* 关闭按钮（红色 X）：设计稿 1280,60 处，93 x 93 */
+.about-modal-close {
+    position: absolute;
+    left: 88.889cqw;
+    top: 4.167cqw;
+    width: 6.458cqw;
+    height: 6.458cqw;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    z-index: 3;
+    transition: transform 0.25s ease;
+}
+
+.about-modal-close img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.about-modal-close:hover {
+    transform: scale(1.08) rotate(6deg);
+}
+
+/* 详情卡片 1175 x 517，屏幕居中 */
+.about-modal-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 81.597cqw;
+    height: 35.903cqw;
+    transform: translate(-50%, -50%) scale(0.96);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-modal.is-open .about-modal-card {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.about-modal-pages {
+    position: absolute;
+    inset: 0;
+}
+
+.about-modal-page {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    filter: drop-shadow(0 0.25cqw 0.7cqw rgba(0, 0, 0, 0.45));
+}
+
+.about-modal-page.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 左右翻页热区：箭头已绘制在详情图中，这里只叠加可点击区域 */
+.about-modal-nav {
+    position: absolute;
+    top: 50%;
+    width: 4.766%;
+    height: 10.832%;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 0.25s ease;
+    z-index: 2;
+}
+
+.about-modal-nav--prev {
+    left: 1.745%;
+}
+
+.about-modal-nav--next {
+    left: 72.383%;
+}
+
+.about-modal-nav:hover {
+    background: rgba(142, 26, 35, 0.1);
+}
+
+.about-modal-nav[disabled] {
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* 技能特长：详情页未制作的占位态 */
+.about-modal-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4cqw;
+    border-radius: 0.5cqw;
+    background: #E9E1CE;
+    text-align: center;
+}
+
+.about-modal-placeholder .ph-label {
+    font-family: 'Jura', sans-serif;
+    font-size: 0.85cqw;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: #4F6290;
+}
+
+.about-modal-placeholder .ph-title {
+    font-family: var(--font-impact);
+    font-size: 4.4cqw;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: #1E2A52;
+}
+
+.about-modal-placeholder .ph-text {
+    font-size: 1.05cqw;
+    letter-spacing: 0.14em;
+    color: #4F6290;
+}
+
+body.about-modal-open {
+    overflow: hidden;
+}
+
+/* ==========================================
+   SKILLS SECTION
+   ========================================== */
+.skills-section {
+    min-height: 100vh;
+    padding: var(--section-padding);
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+.skills-content {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+}
+
+.skill-category {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.category-title {
+    font-size: 0.625rem;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.skill-tag {
+    padding: 0.5rem 1rem;
+    background: var(--bg-tertiary);
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    transition: all 0.3s var(--ease-out-expo);
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.skill-tag:hover {
+    background: var(--bg-primary);
+    border-color: var(--accent-red);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+/* Skills Visual */
+.skills-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.skill-diagram {
+    position: relative;
+    width: 400px;
+    height: 400px;
+}
+
+.diagram-ring {
+    position: absolute;
+    border: 1px solid var(--bg-tertiary);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.ring-1 {
+    width: 100%;
+    height: 100%;
+    animation: ringPulse 4s ease-in-out infinite;
+}
+
+.ring-2 {
+    width: 70%;
+    height: 70%;
+    animation: ringPulse 4s ease-in-out infinite 0.5s;
+}
+
+.ring-3 {
+    width: 40%;
+    height: 40%;
+    animation: ringPulse 4s ease-in-out infinite 1s;
+}
+
+@keyframes ringPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+.diagram-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   PLAYGROUND SECTION
+   ========================================== */
+.playground-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    padding-top: 10vh;
+    background: var(--bg-primary);
+}
+
+.playground-title h1 {
+    font-size: clamp(4rem, 15vw, 12rem);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    color: var(--text-primary);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+/* ==========================================
+   PROJECTS SECTION
+   ========================================== */
+.projects-section {
+    padding: var(--section-padding);
+    background: var(--bg-primary);
+}
+
+.project-category {
+    max-width: var(--content-max);
+    margin: 0 auto 8rem;
+}
+
+.category-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--bg-tertiary);
+}
+
+.category-header .category-title {
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.category-count {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+
+/* ==========================================
+   PRODUCT GRID (Other sections - unchanged)
+   ========================================== */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* Project Card */
+.project-card {
+    position: relative;
+    background: var(--bg-secondary);
+    border: 1px solid var(--bg-tertiary);
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.project-card:hover .card-image .card-bg,
+.project-card:hover .card-image .card-video {
+    transform: scale(1.05);
+}
+
+/* Show hover overlay only for non-game cards */
+.project-card:not(.game-card):hover .card-hover-overlay {
+    opacity: 1;
+}
+
+/* Disable card-hover-overlay for game cards */
+.game-card:hover .card-hover-overlay {
+    opacity: 0 !important;
+}
+
+.card-image {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+}
+
+.card-bg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s var(--ease-out-expo);
+}
+
+/* Product backgrounds */
+.product-bg-1 {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.product-bg-2 {
+    background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+}
+
+.product-bg-3 {
+    background: linear-gradient(135deg, #2d3436 0%, #1a1a2e 100%);
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-year {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.card-type {
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+}
+
+.card-hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 5, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card-hover-overlay span {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--text-primary);
+}
+
+/* Game Card 3D Transform States */
+.game-card {
+    border-color: var(--accent-red);
+    overflow: visible;
+    z-index: 1;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+/* Game Grid */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+    perspective: 1000px;
+}
+
+.game-card .card-image {
+    height: 400px;
+}
+
+.card-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease-out;
+    opacity: 0;
+}
+
+/* Static cover layer with image */
+.card-cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease-out;
+    z-index: 1;
+}
+
+.game-card:hover .card-cover {
+    opacity: 0;
+}
+
+.game-card:hover .card-video {
+    opacity: 1;
+}
+
+/* Global capsule follower for game cards */
+#gameFollower {
+    position: fixed;
+    padding: 8px 16px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--accent-red);
+    border-radius: 50px;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+    z-index: 10001;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+#gameFollower.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.game-card:hover {
+    border-color: var(--accent-red);
+}
+
+.game-bg-1 {
+    background: linear-gradient(135deg, #8B0000 0%, #2d1f1f 100%);
+}
+
+.game-bg-2 {
+    background: linear-gradient(135deg, #5C6F7B 0%, #1a1a2e 100%);
+}
+
+.game-bg-3 {
+    background: linear-gradient(135deg, #00d9ff 0%, #0a0a0a 100%);
+}
+
+.game-bg-4 {
+    background: linear-gradient(135deg, #ff6b35 0%, #1a1a2e 100%);
+}
+
+.game-glow {
+    position: absolute;
+    bottom: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(139, 0, 0, 0.3) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   3D & DIGITAL ART - 360度圆环绕布局
+   正确的旋转+轴向推离方式
+   ========================================== */
+
+/* 父容器：全屏居中基准，增加上下间距 */
+.gallery-container {
+    position: relative;
+    width: 100%;
+    height: 130vh;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+    margin: 50px 0;
+}
+
+/* 中心文字 - 初始透明度降低 */
+.center-text {
+    color: #fff;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    z-index: 10;
+    position: relative;
+    pointer-events: auto;
+    text-shadow: 0 0 80px rgba(139, 0, 0, 0.3);
+    opacity: 0.4;
+    transition: opacity 0.5s ease;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+}
+
+/* 鼠标悬停时文字完全显示 */
+.center-text:hover {
+    opacity: 1;
+}
+
+/* ==========================================
+   大转盘容器 - 负责整体旋转和缩放
+   ========================================== */
+.cards-wheel-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    z-index: 5;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 彻底清除卡片所有层级的 padding 和 margin */
+.cards-wheel-wrapper .card,
+.cards-wheel-wrapper .card-content,
+.cards-wheel-wrapper [class*="deg-"] {
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* 卡片基础统一样式 - 确保overflow生效 */
+.cards-wheel-wrapper .card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 230px;
+    height: 230px;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+    /* 关键：强制裁剪 */
+    isolation: isolate;
+    transform: translateZ(0);
+}
+
+/* 核心魔法：让卡片在大转盘边缘排列成圆环 */
+.cards-wheel-wrapper .deg-0 { transform: translate(-50%, -50%) rotate(0deg) translateY(-440px); }
+.cards-wheel-wrapper .deg-45 { transform: translate(-50%, -50%) rotate(45deg) translateY(-440px); }
+.cards-wheel-wrapper .deg-90 { transform: translate(-50%, -50%) rotate(90deg) translateY(-440px); }
+.cards-wheel-wrapper .deg-135 { transform: translate(-50%, -50%) rotate(135deg) translateY(-440px); }
+.cards-wheel-wrapper .deg-180 { transform: translate(-50%, -50%) rotate(180deg) translateY(-440px); }
+.cards-wheel-wrapper .deg-225 { transform: translate(-50%, -50%) rotate(225deg) translateY(-440px); }
+.cards-wheel-wrapper .deg-270 { transform: translate(-50%, -50%) rotate(270deg) translateY(-440px); }
+.cards-wheel-wrapper .deg-315 { transform: translate(-50%, -50%) rotate(315deg) translateY(-440px); }
+
+/* 中间层完全充满 - 带红色边框和圆角，三重保险裁剪 */
+.cards-wheel-wrapper .card-content {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    border: 2px solid rgba(139, 0, 0, 0.4) !important;
+    border-radius: 16px !important;
+    background: transparent;
+    transition: all 0.4s ease;
+    position: relative;
+    /* 三重保险：强制完美圆角裁剪 */
+    overflow: hidden !important;
+    isolation: isolate;
+    transform: translateZ(0);
+    box-sizing: border-box;
+    /* 确保内部元素也被裁剪 */
+    clip-path: inset(0 round 16px);
+}
+
+/* 卡片悬浮效果 - 边框颜色变化 */
+.cards-wheel-wrapper .card:hover .card-content {
+    border-color: rgba(139, 0, 0, 0.9) !important;
+    box-shadow: 0 0 40px rgba(139, 0, 0, 0.3);
+}
+
+/* 强力铺满图片和视频 - 双重保险确保圆角裁剪 */
+.cards-wheel-wrapper .card img,
+.cards-wheel-wrapper .card video,
+.cards-wheel-wrapper .card-content img,
+.cards-wheel-wrapper .card-content video {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    /* 双重保险：图片本身也要完全匹配圆角 */
+    border-radius: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    /* 第四重保险：clip-path强制裁剪 */
+    clip-path: inset(0 round 16px);
+}
+
+/* 悬浮时卡片上浮 */
+.cards-wheel-wrapper .card:hover {
+    z-index: 100;
+}
+
+/* ==========================================
+   响应式布局
+   ========================================== */
+@media (max-width: 1400px) {
+    .cards-wheel-wrapper .card {
+        width: 200px;
+        height: 200px;
+        border-radius: 14px !important;
+    }
+    
+    .cards-wheel-wrapper .deg-0 { transform: translate(-50%, -50%) rotate(0deg) translateY(-380px); }
+    .cards-wheel-wrapper .deg-45 { transform: translate(-50%, -50%) rotate(45deg) translateY(-380px); }
+    .cards-wheel-wrapper .deg-90 { transform: translate(-50%, -50%) rotate(90deg) translateY(-380px); }
+    .cards-wheel-wrapper .deg-135 { transform: translate(-50%, -50%) rotate(135deg) translateY(-380px); }
+    .cards-wheel-wrapper .deg-180 { transform: translate(-50%, -50%) rotate(180deg) translateY(-380px); }
+    .cards-wheel-wrapper .deg-225 { transform: translate(-50%, -50%) rotate(225deg) translateY(-380px); }
+    .cards-wheel-wrapper .deg-270 { transform: translate(-50%, -50%) rotate(270deg) translateY(-380px); }
+    .cards-wheel-wrapper .deg-315 { transform: translate(-50%, -50%) rotate(315deg) translateY(-380px); }
+    
+    /* 响应式下也应用相同的clip-path */
+    .cards-wheel-wrapper .card img,
+    .cards-wheel-wrapper .card video {
+        clip-path: inset(0 round 14px);
+    }
+}
+
+@media (max-width: 1200px) {
+    .cards-wheel-wrapper .card {
+        width: 170px;
+        height: 170px;
+        border-radius: 12px !important;
+    }
+    
+    .cards-wheel-wrapper .deg-0 { transform: translate(-50%, -50%) rotate(0deg) translateY(-320px); }
+    .cards-wheel-wrapper .deg-45 { transform: translate(-50%, -50%) rotate(45deg) translateY(-320px); }
+    .cards-wheel-wrapper .deg-90 { transform: translate(-50%, -50%) rotate(90deg) translateY(-320px); }
+    .cards-wheel-wrapper .deg-135 { transform: translate(-50%, -50%) rotate(135deg) translateY(-320px); }
+    .cards-wheel-wrapper .deg-180 { transform: translate(-50%, -50%) rotate(180deg) translateY(-320px); }
+    .cards-wheel-wrapper .deg-225 { transform: translate(-50%, -50%) rotate(225deg) translateY(-320px); }
+    .cards-wheel-wrapper .deg-270 { transform: translate(-50%, -50%) rotate(270deg) translateY(-320px); }
+    .cards-wheel-wrapper .deg-315 { transform: translate(-50%, -50%) rotate(315deg) translateY(-320px); }
+    
+    .cards-wheel-wrapper .card img,
+    .cards-wheel-wrapper .card video {
+        clip-path: inset(0 round 12px);
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-container {
+        height: 60vh;
+    }
+    
+    .gallery-container .center-text {
+        font-size: clamp(1.5rem, 6vw, 3rem);
+    }
+    
+    .cards-wheel-wrapper .card {
+        width: 90px;
+        height: 90px;
+        border-radius: 10px !important;
+    }
+    
+    /* 移动端只显示4张 */
+    .cards-wheel-wrapper .deg-45,
+    .cards-wheel-wrapper .deg-90,
+    .cards-wheel-wrapper .deg-135,
+    .cards-wheel-wrapper .deg-225,
+    .cards-wheel-wrapper .deg-270,
+    .cards-wheel-wrapper .deg-315 {
+        display: none;
+    }
+    
+    .cards-wheel-wrapper .deg-0 { transform: translate(-50%, -50%) rotate(0deg) translateY(-190px); }
+    .cards-wheel-wrapper .deg-180 { transform: translate(-50%, -50%) rotate(180deg) translateY(-190px); }
+    
+    .cards-wheel-wrapper .card img,
+    .cards-wheel-wrapper .card video {
+        clip-path: inset(0 round 10px);
+    }
+}
+
+/* ==========================================
+   CONTACT SECTION
+   ========================================== */
+.contact-section {
+    min-height: 100vh;
+    padding: var(--section-padding);
+    background: var(--bg-secondary);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(139, 0, 0, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.contact-content {
+    max-width: var(--content-max);
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-main {
+    margin: 4rem 0 6rem;
+}
+
+.contact-headline {
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 6rem;
+    margin-bottom: 4rem;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.contact-label {
+    font-size: 0.625rem;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+}
+
+.contact-value {
+    font-size: 1.125rem;
+    color: var(--text-primary);
+}
+
+.contact-social {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.social-link {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.social-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent-red);
+    transition: width 0.3s var(--ease-out-expo);
+}
+
+.social-link:hover {
+    color: var(--text-primary);
+}
+
+.social-link:hover::after {
+    width: 100%;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.footer {
+    padding: 2rem 4rem;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--bg-tertiary);
+}
+
+.footer-content {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-left,
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.footer-name {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.footer-year {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.footer-center p {
+    font-size: 0.625rem;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+}
+
+.footer-status {
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-blue);
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--accent-blue);
+}
+
+/* ==========================================
+   PROJECT MODAL
+   ========================================== */
+.project-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 5, 0.95);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.project-modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.modal-close span {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: var(--text-primary);
+    top: 50%;
+    left: 0;
+}
+
+.modal-close span:first-child {
+    transform: rotate(45deg);
+}
+
+.modal-close span:last-child {
+    transform: rotate(-45deg);
+}
+
+.modal-content {
+    max-width: 1000px;
+    width: 90%;
+    padding: 4rem;
+}
+
+.modal-header {
+    margin-bottom: 3rem;
+}
+
+.modal-year {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.modal-title {
+    font-size: 3rem;
+    font-weight: 900;
+    margin: 1rem 0;
+}
+
+.modal-type {
+    font-size: 0.875rem;
+    color: var(--accent-blue);
+    letter-spacing: 0.1em;
+}
+
+.modal-body {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
